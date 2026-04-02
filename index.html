@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Everything</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f7;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .section { display: none; padding: 20px; min-height: 100vh; }
+        .active { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+        h1, h2 { font-family: 'Dancing Script', cursive; color: #d63384; font-size: 2.8rem; margin-bottom: 10px; }
+        p { font-size: 1.2rem; line-height: 1.6; padding: 0 15px; }
+
+        .login-container {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.3);
+            width: 85%;
+            max-width: 350px;
+        }
+
+        input {
+            padding: 15px;
+            border: 2px solid #ffb6c1;
+            border-radius: 25px;
+            width: 80%;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: center;
+            outline: none;
+        }
+
+        button {
+            padding: 14px 35px;
+            background: #ffb6c1;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .photo-card {
+            width: 220px; 
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            border: 5px solid white;
+        }
+
+        .hienglish {
+            font-style: italic;
+            color: #b03060;
+            font-size: 1.1rem;
+            margin-top: 8px;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        .letter-box {
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            width: 90%;
+            max-width: 450px;
+        }
+
+        .comeback {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #d63384;
+            margin-top: 25px;
+            display: block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop></audio>
+
+    <div id="page1" class="section active">
+        <div class="login-container">
+            <h1>Enter my love's name</h1>
+            <input type="text" id="nameInput" placeholder="Write her name...">
+            <br>
+            <button onclick="checkName()">Enter Our World</button>
+        </div>
+    </div>
+
+    <div id="page2" class="section">
+        <h2>Beautiful Khyati</h2>
+        
+        <img src="her1.jpeg" class="photo-card">
+        <p class="hienglish">Aap is outfit mein bilkul pari lag rahi ho.</p>
+        
+        <img src="her2.jpeg" class="photo-card">
+        <p class="hienglish">Aapki ye smile hi mera din bana deti hai.</p>
+
+        <img src="her3.jpeg" class="photo-card">
+        <p class="hienglish">Cutest person in the whole world!</p>
+
+        <img src="her4.jpeg" class="photo-card">
+        <p class="hienglish">Har ek expression mein ek alag hi baat hai.</p>
+
+        <img src="her5.jpeg" class="photo-card">
+        <p class="hienglish">Traditional look aap par bohot suit karta hai.</p>
+
+        <img src="her6.jpeg" class="photo-card">
+        <p class="hienglish">Aapki saadgi hi aapki asli khubsurti hai.</p>
+
+        <img src="her7.jpeg" class="photo-card">
+        <p class="hienglish">I can't take my eyes off you.</p>
+
+        <button onclick="nextPage(3)">Next: Our Memories</button>
+    </div>
+
+    <div id="page3" class="section">
+        <h2>Our Best Memories</h2>
+        <p>I know family and life are throwing problems at us, but your love is the only thing that matters to me. We were so happy, and we can be again.</p>
+        
+        <img src="us1.jpeg" class="photo-card">
+        <img src="us2.jpeg" class="photo-card">
+        
+        <p>Ye din humesha mere dil ke paas rahenge.</p>
+        <button onclick="nextPage(4)">Final Message</button>
+    </div>
+
+    <div id="page4" class="section">
+        <div class="letter-box">
+            <p>I just wanna confess you that i just wanns rebuilt our relationship ik i have done a lots of mistake and i overthink to much and you are also facing many problems in your life but i am always there to support you and stand for you.just like in the middle our conversation was started that was best days of this year pls come back its hard and challenging but pls for me. I request youu.Hmm I will not repeat any mistakes I have made.</p>
+            <strong class="comeback">please comeback</strong>
+        </div>
+    </div>
+
+    <script>
+        // Use the relative filename so it works on her phone too
+        const songs = ["love.mpeg"]; 
+        let currentSongIndex = 0;
+        const music = document.getElementById('bgMusic');
+
+        function playPlaylist() {
+            music.src = songs[currentSongIndex];
+            music.play().catch(e => console.log("Music play failed. Interact with the page first!"));
+        }
+
+        function checkName() {
+            const name = document.getElementById('nameInput').value.toLowerCase().trim();
+            if (name === "khyati") {
+                playPlaylist();
+                nextPage(2);
+            } else {
+                alert("Please enter the correct name.");
+            }
+        }
+
+        function nextPage(pageNumber) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            window.scrollTo(0, 0); 
+        }
+    </script>
+</body>
+</html>
